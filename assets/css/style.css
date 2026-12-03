@@ -50,7 +50,7 @@ ol, ul { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
 strong { font-weight: 700; }
 h1, h2, h3, h4 { text-wrap: balance; }
-p { text-wrap: pretty; }
+p { text-wrap: wrap; } /* 中文段落不用 pretty/balance，否則右側會提早斷行留下空隙 */
 ::selection { background: var(--signal); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 300; background: var(--ink); color: #fff; padding: 10px 16px; text-decoration: none; }
@@ -531,7 +531,7 @@ body.menu-open { overflow: hidden; }
 .days__num, .schedule__tag, .flow__node span, .dock__text span, .hero__media figcaption, .scrolly__cap { font-size: var(--t-small); }
 .info__row dd.is-pending, .contact dd.is-pending { color: #9a9a96; }
 .stats dd { font-size: clamp(15px, 1.4vw, 18px); }
-.chapter__sub, .arena__lead, .statement__text, .hero__lead { text-wrap: balance; }
+.chapter__sub, .arena__lead { text-wrap: balance; }
 
 /* ---- 字級收斂：六個層級 ----
  * display（hero 主標）> h2（章節標題、統計數字）> h3（小標、影片標題）> lead（導言、標語、流程節點）> body > small（標籤）
@@ -856,3 +856,12 @@ body { font-size: var(--t-body); }
 .why__track, .reel__track, .days__tabs { scroll-padding-inline: var(--pad); }
 /* 首頁影片說明文字不壓到暫停鍵 */
 .hero__media figcaption { right: 62px; max-width: max-content; line-height: 1.45; }
+/* 手機：中文段落左右對齊，右側不留參差空隙 */
+@media (max-width: 760px) { .hero__lead, .trend__body p, .why__item p, .faq__answer p, .scrolly__step p, .day__goal p, .reel__item p, .stage__caption > span { text-align: justify; text-justify: inter-character; } }
+/* 手機：第三天影片說明改放在影片下方，不疊在畫面上 */
+@media (max-width: 899px) {
+  .stage__media { background: transparent; overflow: visible; }
+  .stage__caption { position: static; padding: 18px 0 0; background: none; }
+  .stage__caption > span { padding-right: 0; margin-top: 10px; }
+  .stage__media .media-toggle { top: calc((100vw - 2 * var(--pad)) * .75 - 56px); bottom: auto; }
+}
