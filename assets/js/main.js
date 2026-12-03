@@ -78,6 +78,11 @@
     function load() { if (!loaded) { loaded = true; video.src = src + "#t=0.1"; } }
     function setState(p) { if (btn) { btn.dataset.state = p ? "playing" : "paused"; btn.setAttribute("aria-label", p ? "暫停影片" : "播放影片"); } }
     function play() { load(); var p = video.play(); if (p && p.catch) p.catch(function () { setState(false); }); }
+    if (opts.rate) {
+      var applyRate = function () { video.defaultPlaybackRate = opts.rate; video.playbackRate = opts.rate; };
+      applyRate();
+      video.addEventListener("loadedmetadata", applyRate);
+    }
     video.addEventListener("play", function () { setState(true); });
     video.addEventListener("pause", function () { setState(false); });
     if (btn) btn.addEventListener("click", function () { if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); } });
@@ -561,7 +566,7 @@
     setupVideo($("#heroVideo"), v.hero || v.bimanual, { eager: true, hide: $(".hero__media") });
     if (v.heroCaption && $(".hero__media figcaption")) { $(".hero__media figcaption").textContent = v.heroCaption; $("#heroVideo").setAttribute("aria-label", v.heroCaption); }
     setupVideo($("#buildVideo"), v.bimanual, { manual: true });
-    setupVideo($("#recordVideo"), v.recording, { manual: true });
+    setupVideo($("#recordVideo"), v.recording, { manual: true, rate: 2 }); // 原片 42 秒，以 2 倍速播放
     setupVideo($("#inferenceVideo"), v.inference, { hide: $("#stage") });
     if (v.inferenceCaption) $("#stageNote").textContent = v.inferenceCaption;
     // 其他重複使用的影片（data-video 對應 config.videos 的鍵名）
