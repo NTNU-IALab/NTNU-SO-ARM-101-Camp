@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>臺師大人工智慧機器人實作營｜我的第一台 AI 機器人</title>
+  <meta name="description" content="我的第一台 AI 機器人。國立臺灣師範大學機電工程學系主辦之高中職學生 AI 機器人營隊：親手示範動作、訓練 AI 機器人的大腦，最後讓它自己完成任務。">
+  <meta name="keywords" content="人工智慧機器人實作營, NTNU Embodied AI Robotics Camp, Embodied AI, AI 機器人營隊, 高中生營隊, 高中職營隊, 臺師大, 機電工程學系, SO-ARM 101, SmolVLA, LeRobot, AI Robot Challenge">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Open Graph：網址固定為 GitHub Pages 正式網址；若改用自訂網域請一併更新 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="臺師大人工智慧機器人實作營">
+  <meta property="og:title" content="臺師大人工智慧機器人實作營｜我的第一台 AI 機器人">
+  <meta property="og:description" content="國立臺灣師範大學機電系主辦。三天親手訓練你的 AI 機器人：示範動作、訓練 AI 大腦，讓機器人自己完成任務。專為高中職學生設計，無須程式基礎。">
+  <meta property="og:url" content="https://ntnu-ialab.github.io/NTNU-SO-ARM-101-Camp/">
+  <meta property="og:image" content="https://ntnu-ialab.github.io/NTNU-SO-ARM-101-Camp/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="臺師大人工智慧機器人實作營｜我的第一台 AI 機器人">
+  <meta name="twitter:description" content="三天親手訓練一台會看、會聽、會動手的 AI 機器人。2027 寒假，高中職學生限定 14 名。">
+  <meta name="twitter:image" content="https://ntnu-ialab.github.io/NTNU-SO-ARM-101-Camp/assets/img/og-image.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- 字體：Google Fonts（載入失敗時自動改用系統字體，不影響功能） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "臺師大人工智慧機器人實作營",
+    "description": "高中職學生三天人工智慧機器人實作營：AI 機器人遙操作、AI 機器人大腦（SmolVLA）訓練與實機部署。",
+    "startDate": "2027-01-25",
+    "endDate": "2027-01-27",
+    "educationalLevel": "High School",
+    "typicalAgeRange": "15-18",
+    "organizer": { "@type": "CollegeOrUniversity", "name": "國立臺灣師範大學 機電工程學系", "url": "https://www.me.ntnu.edu.tw/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <!-- ============ Navigation ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#home" aria-label="國立臺灣師範大學 機電工程學系 人工智慧機器人實作營，回到首頁">
+        <img class="nav__logo js-logo" src="" alt="" hidden width="30" height="30">
+        <img class="nav__logo nav__logo--dept js-dept-logo" src="" alt="" hidden width="28" height="30">
+        <span class="nav__brand-text">
+          <span class="nav__org"><span class="js-univ">國立臺灣師範大學</span> <span class="js-dept">機電工程學系</span></span>
+          <strong>人工智慧機器人實作營 <span class="nav__en" lang="en">Embodied AI Robotics Camp</span></strong>
+        </span>
+      </a>
+      <nav class="nav__links" aria-label="主要導覽">
+        <a href="#about">營隊介紹</a>
+        <a href="#technology">技術與設備</a>
+        <a href="#program">課程規劃</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <a class="btn btn--primary btn--sm nav__cta" href="#registration">活動報名</a>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="開啟選單">
+        <span></span><span></span>
+      </button>
+    </div>
+    <!-- 敘事進度：控制 → 訓練 → 部署 -->
+    <div class="progress" aria-hidden="true">
+      <div class="progress__bar"><span id="progressFill"></span></div>
+      <ol class="progress__marks">
+        <li data-chapter="about">控制</li><li data-chapter="technology">訓練</li><li data-chapter="challenge">部署</li>
+      </ol>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="行動版導覽">
+        <a href="#home">首頁</a>
+        <a href="#about">營隊介紹</a>
+        <a href="#technology">技術與設備</a>
+        <a href="#program">課程規劃</a>
+        <a href="#faq">常見問題</a>
+        <a href="#registration">活動報名</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="hero__kicker" data-anim><strong>人工智慧機器人實作營</strong><span>2027 寒假</span><span class="hero__kicker-en" lang="en">Embodied AI Robotics Camp</span></p>
+          <h1 class="hero__title" id="hero-title" data-split>我的第一台<br>AI 機器人</h1>
+          <p class="hero__lead" data-anim>從 <strong>ChatGPT</strong> 到 <strong>NVIDIA 的 AI 機器人</strong>，人工智慧的應用已不再侷限於文字與影像，<strong>機器人也能透過 AI 學習新的技能</strong>。</p>
+          <p class="hero__lead" data-anim>本次營隊採用國際開源 AI 平台 <strong>Hugging Face</strong> 推出的機器人模型 <strong>SmolVLA</strong>，透過<strong>三天實作課程</strong>，帶領學員<strong>親自操作機器手臂、蒐集資料、訓練 AI 模型</strong>，讓機器人從人類的操作示範中學習，進而<strong>自主完成指定任務</strong>。</p>          <div class="hero__actions" data-anim>
+            <a class="btn btn--primary" href="#registration"><span>立即報名</span><i aria-hidden="true">→</i></a>
+            <a class="link" href="#program">探索課程</a>
+          </div>
+          <dl class="hero__facts" data-anim>
+            <div><dt>日期</dt><dd class="js-date">待公告</dd></div>
+            <div><dt>名額</dt><dd>限定 <span class="js-capacity-num">14</span> 名</dd></div>
+            <div><dt>對象</dt><dd>高中職生 15–18 歲</dd></div>
+          </dl>
+        </div>
+        <figure class="hero__media" data-anim>
+          <!-- 影片：config.js > videos.hero -->
+          <video id="heroVideo" muted loop playsinline preload="metadata" aria-label="SmolVLA 模型推論：夾取方塊實測"></video>
+          <figcaption>AI 機器人自己夾取方塊（SmolVLA 推論實測）</figcaption>
+          <button class="media-toggle" type="button" aria-label="暫停影片"><span aria-hidden="true"></span></button>
+        </figure>
+      </div>
+      <dl class="stats">
+        <div class="stats__item reveal"><dt>03</dt><dd>三天完整實作</dd></div>
+        <div class="stats__item reveal"><dt>01</dt><dd>專屬 AI 模型</dd></div>
+        <div class="stats__item reveal"><dt>01</dt><dd>正式 AI 機器人競賽</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ Trend：產業脈絡 ============ -->
+    <section class="trend" id="trend" aria-labelledby="trend-title">
+      <div class="trend__head">
+        <p class="trend__eyebrow reveal">AI 機器人，正在發生</p>
+        <div class="trend__aside">
+          <h2 class="trend__title reveal" id="trend-title">生成式 AI 的下一步，<br class="trend__br">是讓機器人自己動手。</h2>
+          <figure class="trend__art reveal" aria-label="示意動畫：機器手臂辨識方塊，將它夾起並放到放置台上">
+            <svg class="vla" viewBox="40 56 400 226" aria-hidden="true">
+              <line class="vla__ground" x1="40" y1="270" x2="440" y2="270"/>
+              <!-- 物件與陰影 -->
+              <ellipse class="vla__shadow" id="vlaShadow" cx="250" cy="270" rx="20" ry="3"/>
+              <g id="vlaObj" transform="translate(250 255)">
+                <rect class="vla__obj" x="-15" y="-15" width="30" height="30" rx="1.5"/>
+                <path class="vla__obj-top" d="M-15 -9H15"/>
+              </g>
+              <!-- 放置台 -->
+              <path class="vla__tray-front" d="M314 262H390V270H314Z"/>
+              <!-- 辨識：短暫的取景角標 -->
+              <path class="vla__frame" id="vlaFrame" d=""/>
+              <!-- 底座（肩關節位於 x=140） -->
+              <g class="vla__base" transform="translate(-140 0)">
+                <rect class="vla__ink" x="222" y="262" width="116" height="8" rx="1"/>
+                <path class="vla__y" d="M240 262L251 226H309L320 262Z"/>
+                <path class="vla__ys" d="M297 226H309L320 262H305Z"/>
+                <rect class="vla__ink" x="259" y="236" width="42" height="18" rx="3"/>
+                <path class="vla__y" d="M262 234V214A18 18 0 0 1 298 214V234Z"/>
+              </g>
+              <!-- 上臂（肩關節伺服馬達在原點） -->
+              <g id="vlaUpper" transform="translate(280 214)">
+                <path class="vla__y" d="M0 -17L130 -13A13 13 0 0 1 130 13L0 17A17 17 0 0 1 0 -17Z"/>
+                <path class="vla__ys" d="M0 8L130 5V13L0 17Z"/>
+                <rect class="vla__slot" x="36" y="-5" width="60" height="8" rx="4"/>
+                <rect class="vla__ink" x="-19" y="-14" width="38" height="28" rx="4"/>
+                <path class="vla__ink-hi" d="M-15 -10H15"/>
+                <circle class="vla__horn" r="8"/><circle class="vla__ink" r="2.5"/>
+              </g>
+              <!-- 前臂（手肘伺服馬達在原點） -->
+              <g id="vlaFore" transform="translate(410 214)">
+                <path class="vla__y" d="M0 -13L118 -10A10 10 0 0 1 118 10L0 13A13 13 0 0 1 0 -13Z"/>
+                <path class="vla__ys" d="M0 6L118 4V10L0 13Z"/>
+                <rect class="vla__slot" x="30" y="-4" width="52" height="7" rx="3.5"/>
+                <rect class="vla__ink" x="-18" y="-13" width="36" height="26" rx="4"/>
+                <path class="vla__ink-hi" d="M-14 -9H14"/>
+                <circle class="vla__horn" r="7"/><circle class="vla__ink" r="2.2"/>
+              </g>
+              <!-- 腕部與夾爪：固定爪＋活動爪 -->
+              <g id="vlaHand" transform="translate(410 150)">
+                <path class="vla__y" d="M-27 16H27V26H-27Z"/>
+                <path class="vla__y" d="M-27 22H-15V60H-23L-27 54Z"/>
+                <path class="vla__ys" d="M-27 40H-15V60H-23L-27 54Z"/>
+                <g id="vlaJaw">
+                  <path class="vla__y" d="M27 22H15V60H23L27 54Z"/>
+                  <path class="vla__ys" d="M27 40H15V60H23L27 54Z"/>
+                </g>
+                <rect class="vla__ink" x="-17" y="-13" width="34" height="31" rx="4"/>
+                <path class="vla__ink-hi" d="M-13 -9H13"/>
+                <circle class="vla__horn" r="6"/><circle class="vla__ink" r="2"/>
+              </g>
+            </svg>
+            <figcaption class="vla__steps">
+              <span><b>01</b>辨識</span>
+              <span><b>02</b>夾取</span>
+              <span><b>03</b>移動</span>
+              <span><b>04</b>放置</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="trend__body reveal">
+          <p>從 ChatGPT、Google Gemini 等生成式 AI 的普及，到 <strong>NVIDIA（輝達）Isaac GR00T</strong> 與 <strong>Google DeepMind Gemini Robotics</strong> 機器人模型的推出，人工智慧的應用已從文字與影像生成延伸至<strong>真實世界的機器人控制</strong>。這類技術如同為機器人裝上 AI 大腦，使機器人能夠辨識周遭環境、理解人類指令，並自主執行任務，其核心技術之一即為<strong>視覺－語言－動作模型（Vision-Language-Action, VLA）</strong>。</p>
+          <p>本營隊以高中職學生為對象，採用由國際人工智慧技術公司 <strong>Hugging Face 發布</strong>，並有<strong>法國索邦大學（Sorbonne University）</strong>等機構研究人員共同參與研發的 <strong>SmolVLA 開源模型</strong>。SmolVLA 是專為機器人控制設計的輕量化 AI 模型，可透過人類操作示範進行訓練，使機器人學習物體抓取、搬運及放置等任務。</p>
+          <p>課程搭配 <strong>SO-ARM 101 機器手臂</strong>進行實作，內容包含 <strong>AI 模型原理、機器人遙操作、示範資料收集、雲端模型訓練及實機部署</strong>。機器手臂與雲端運算資源均由主辦單位提供，學員<strong>僅需自備筆記型電腦</strong>。</p>
+          <p>營隊採分組實作方式進行，學員將親自收集資料、訓練 AI 模型，並於營隊最後一天使用各組自行訓練的模型參與 <strong>AI 機器人競賽</strong>，藉由三天的理論課程與實作，認識 AI 機器人的學習原理及開發流程，培養<strong>工程實作、問題解決與團隊合作能力</strong>。</p>
+        </div>
+      </div>
+      <ol class="trend__cards">
+        <li class="trend__card reveal">
+          <span class="trend__org">NVIDIA 輝達</span>
+          <h3>Isaac GR00T</h3>
+          <p>推出機器人基礎模型，展現 AI 在機器人感知、語言理解與動作控制上的應用。</p>
+        </li>
+        <li class="trend__card reveal">
+          <span class="trend__org">AI 機器人發展方向</span>
+          <h3>VLA 模型</h3>
+          <p>視覺－語言－動作模型（Vision-Language-Action）成為 AI 機器人領域的重要發展方向。</p>
+        </li>
+        <li class="trend__card reveal">
+          <span class="trend__org">Hugging Face<em>本營隊採用</em></span>
+          <h3>SmolVLA</h3>
+          <p>由 Hugging Face 發布、法國索邦大學等機構研究人員共同參與研發的輕量化 VLA 模型，搭配 SO-ARM 101 機器手臂。</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ Statement ============ -->
+    <section class="statement" aria-label="營隊理念">
+      <p class="statement__text" id="statementText">不同於傳統的機器人程式設計課程，本營隊以示範學習（Learning from Demonstration）為核心，引導學員於三天內完成 AI 機器人的校正與遙操作、示範資料收集、AI 大腦訓練與實機部署，最後讓自己訓練的 AI 機器人上場競賽。</p>
+    </section>
+
+    <!-- ============ Why：水平捲動敘事（差異化） ============ -->
+    <section class="why" id="why" aria-label="營隊特色">
+      <div class="why__pin" id="whyPin">
+        <ol class="why__track" id="whyTrack">
+          <li class="why__item"><span class="why__no">01</span><h3>全程實機</h3><p>三天課程全部在真實的 AI 機器人上進行，從第一天起即動手操作實體設備。</p></li>
+          <li class="why__item"><span class="why__no">02</span><h3>親手操作</h3><p>各組親自完成 Leader 與 Follower 雙臂的設備連線、校正與遙操作。</p></li>
+          <li class="why__item"><span class="why__no">03</span><h3>自己的資料<br>自己的模型</h3><p>各組錄製專屬示範資料集，並訓練只屬於自己的 AI 機器人大腦。</p></li>
+          <li class="why__item"><span class="why__no">04</span><h3>14 人小班</h3><p>招生名額 14 人，以小班制進行實作，由 Intelligent Automatic Lab 團隊帶領。</p></li>
+          <li class="why__item"><span class="why__no">05</span><h3>真實研究場域</h3><p>本網站影像皆為本機器人實驗室實際運作畫面，課程採用與國際研究相同的開源工具鏈。</p></li>
+        </ol>
+      </div>
+    </section>
+    <!-- ============ Chapter 01 · BUILD ============ -->
+    <section class="chapter" id="about" aria-labelledby="build-title">
+      <header class="chapter__head">
+        <span class="chapter__no reveal">01</span>
+        <h2 class="chapter__title reveal" id="build-title">控制與資料收集</h2>
+        <p class="chapter__sub reveal">第一天　AI 機器人校正、遙操作與示範資料錄製</p>
+      </header>
+
+      <div class="scrolly" id="scrolly">
+        <div class="scrolly__media" id="scrollyMedia">
+          <img class="scrolly__layer is-active" data-layer="0" src="assets/img/photos/so-arm101-lab.jpg" alt="實驗室中的 SO-ARM 101：前方紅色為 Leader 手臂，後方黃色為 Follower 手臂" width="1440" height="1190" loading="lazy" decoding="async" id="buildPhoto">
+          <video class="scrolly__layer" data-layer="1" id="buildVideo" muted loop playsinline preload="none" aria-label="遙操作實拍：Follower 手臂同步跟隨 Leader 手臂動作"></video>
+          <video class="scrolly__layer" data-layer="2" id="recordVideo" muted loop playsinline preload="none" aria-label="LeRobot 資料錄製介面：三路攝影機影像與各關節角度同步記錄"></video>
+          <div class="rec" aria-hidden="true"><i></i>REC <span id="recTime">00:00</span></div>
+          <p class="scrolly__cap" id="scrollyCap">SO-ARM 101　Leader（紅）與 Follower（黃）</p>
+        </div>
+        <ol class="scrolly__steps">
+          <li class="scrolly__step" data-step="0" data-layer="0" data-cap="SO-ARM 101　Leader（紅）與 Follower（黃）">
+            <span class="scrolly__idx">1 / 3</span>
+            <h3>認識 SO-ARM 101</h3>
+            <p>每組的 AI 機器人由兩支開源手臂組成：Leader 讀取人手的動作，Follower 負責執行。這是教 AI 機器人學習的起點。</p>
+          </li>
+          <li class="scrolly__step" data-step="1" data-layer="1" data-cap="遙操作：Leader 帶動 Follower">
+            <span class="scrolly__idx">2 / 3</span>
+            <h3>遙操作與校正</h3>
+            <p>完成關節校正後，移動 Leader 手臂，Follower 即時同步動作。這套 LeRobot 遙操作流程，是之後教導模型的基礎。</p>
+          </li>
+          <li class="scrolly__step" data-step="2" data-layer="2" data-rec="1" data-cap="LeRobot 錄製介面：三路影像與關節角度同步記錄">
+            <span class="scrolly__idx">3 / 3</span>
+            <h3>錄製示範資料</h3>
+            <p>每一次示範，三路攝影機影像與各關節的觀測值、動作值都會同步記錄，累積成各組專屬的訓練資料集。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Chapter 02 · LEARN ============ -->
+    <section class="chapter chapter--learn" id="technology" aria-labelledby="learn-title">
+      <header class="chapter__head">
+        <span class="chapter__no reveal">02</span>
+        <h2 class="chapter__title reveal" id="learn-title">訓練 AI 大腦</h2>
+        <p class="chapter__sub reveal">第二天　資料品質檢查與 AI 機器人大腦訓練</p>
+      </header>
+
+      <div class="learn">
+        <p class="learn__lead reveal">AI 機器人的大腦，學習方式其實很像人：用眼睛看畫面、用耳朵聽懂指令，再由大腦決定手該怎麼動。這種 AI 技術上稱為 VLA（視覺–語言–動作模型），本次營隊使用的是 Hugging Face 開發並發布的 SmolVLA。就像我們看別人示範幾次就能學會，它也會從你的示範中學會「看到什麼、該怎麼動」。示範資料上傳雲端 GPU 後，課後持續訓練，次日即可部署。</p>
+
+        <figure class="train reveal" role="img" aria-label="模型訓練過程示意圖：示範資料分批輸入 SmolVLA 模型，模型調整參數，誤差隨訓練步數逐漸下降">
+          <figcaption class="train__head"><strong>模型訓練過程</strong><span>互動示意圖，非實際訓練數據</span></figcaption>
+          <div class="train__controls">
+            <button class="train__play" type="button" id="trainPlay" aria-pressed="false"><span class="train__icon" aria-hidden="true"></span><span class="train__play-text">開始訓練</span></button>
+            <label class="train__range-wrap"><span class="sr-only">訓練進度</span><input class="train__range" id="trainRange" type="range" min="0" max="100" value="0" step="0.1"></label>
+            <dl class="train__readout">
+              <div><dt>訓練進度</dt><dd id="trainPct">0%</dd></div>
+              <div><dt>誤差</dt><dd><span class="train__meter"><i id="trainLossBar"></i></span><span id="trainLossText">高</span></dd></div>
+            </dl>
+          </div>
+          <div class="train__body" id="trainBody" aria-hidden="true">
+            <div class="train__stage">
+              <p class="train__label">示範資料集</p>
+              <div class="train__grid"><i style="--d:0.0s"></i><i style="--d:0.12s"></i><i style="--d:0.24s"></i><i style="--d:0.36s"></i><i style="--d:0.48s"></i><i style="--d:0.6s"></i><i style="--d:1.2s"></i><i style="--d:1.32s"></i><i style="--d:1.44s"></i><i style="--d:1.56s"></i><i style="--d:1.68s"></i><i style="--d:1.8s"></i><i style="--d:2.4s"></i><i style="--d:2.52s"></i><i style="--d:2.64s"></i><i style="--d:2.76s"></i><i style="--d:2.88s"></i><i style="--d:3s"></i><i style="--d:3.6s"></i><i style="--d:3.72s"></i><i style="--d:3.84s"></i><i style="--d:3.96s"></i><i style="--d:4.08s"></i><i style="--d:4.2s"></i></div>
+              <p class="train__sub">每格為一次示範（影像＋關節角度），分批送入模型</p>
+            </div>
+            <div class="train__flow"><span></span></div>
+            <div class="train__stage train__stage--model">
+              <p class="train__label">AI 大腦（SmolVLA）</p>
+              <div class="train__layers"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span></div>
+              <p class="train__sub">比較預測動作與示範動作，調整模型參數</p>
+            </div>
+            <div class="train__flow"><span></span></div>
+            <div class="train__stage">
+              <p class="train__label">誤差（loss）</p>
+              <svg class="train__chart" viewBox="0 0 260 150" preserveAspectRatio="none">
+                <path class="train__axis" d="M24 8 V128 H252"/>
+                <path class="train__curve" id="trainCurve" d="M26 18 C 60 80, 92 104, 132 112 S 214 120, 250 122"/>
+                <circle class="train__dot" id="trainDot" cx="26" cy="18" r="6"/>
+              </svg>
+              <p class="train__sub">隨訓練步數增加，誤差逐漸下降</p>
+            </div>
+          </div>
+        </figure>
+        <div class="flow" id="flow" role="img" aria-label="SmolVLA 運作流程：影像、文字指令與機器人狀態輸入 SmolVLA，輸出動作序列，控制 SO-ARM 101">
+          <div class="flow__col flow__col--in">
+            <div class="flow__node" style="--i:0"><span>輸入・像眼睛</span>影像</div>
+            <div class="flow__node" style="--i:1"><span>輸入・像耳朵</span>文字指令</div>
+            <div class="flow__node" style="--i:2"><span>輸入・像身體感覺</span>機器人狀態</div>
+          </div>
+          <div class="flow__wire" style="--i:3"></div>
+          <div class="flow__node flow__node--core" style="--i:4"><span>AI 大腦・像人的大腦</span>SmolVLA</div>
+          <div class="flow__wire" style="--i:5"></div>
+          <div class="flow__node" style="--i:6"><span>輸出・像神經下指令</span>動作序列</div>
+          <div class="flow__wire" style="--i:7"></div>
+          <div class="flow__node flow__node--end" style="--i:8"><span>執行・像手</span>SO-ARM 101</div>
+        </div>
+
+        <dl class="specs">
+          <div class="specs__row reveal"><dt>SO-ARM 101</dt><dd>AI 機器人的身體：開源六自由度手臂，Leader–Follower 雙臂架構</dd></div>
+          <div class="specs__row reveal"><dt>LeRobot</dt><dd>教 AI 機器人學習的開源工具（Hugging Face）</dd></div>
+          <div class="specs__row reveal"><dt>SmolVLA</dt><dd>本次使用的 AI 大腦（Hugging Face 開發並發布）：看畫面、聽指令、決定動作</dd></div>
+          <div class="specs__row reveal"><dt>Cloud GPU</dt><dd>在雲端訓練 AI 大腦的運算力</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Chapter 03 · COMPETE（深色） ============ -->
+    <section class="chapter chapter--dark" id="challenge" data-theme="dark" aria-labelledby="challenge-title">
+      <header class="chapter__head">
+        <span class="chapter__no reveal">03</span>
+        <h2 class="chapter__title reveal" id="challenge-title">實機部署</h2>
+        <p class="chapter__sub reveal">第三天　模型部署、效能驗證與成果發表</p>
+      </header>
+
+      <div class="stage" id="stage">
+        <div class="stage__sticky">
+          <figure class="stage__media" id="stageMedia">
+            <!-- 影片：config.js > videos.inference -->
+            <video id="inferenceVideo" muted loop playsinline preload="none" aria-describedby="stageCaption"></video>
+            <figcaption class="stage__caption" id="stageCaption">
+              <strong>AI 機器人自己完成任務</strong>
+              <span id="stageNote">用實驗室收集的示範資料訓練 AI 大腦（SmolVLA），它看著攝影機畫面、依照任務指令，即時決定機器人的每一個動作。</span>
+            </figcaption>
+            <button class="media-toggle" type="button" aria-label="暫停影片"><span aria-hidden="true"></span></button>
+          </figure>
+        </div>
+      </div>
+
+      <div class="arena">
+        <p class="arena__lead reveal">第三天，各組將訓練完成的 AI 模型部署到 AI 機器人上，實際測試任務成功率，並發表團隊成果。</p>
+      </div>
+    </section>
+    <!-- ============ Program ============ -->
+    <section class="program" id="program" aria-labelledby="program-title">
+      <div class="program__grid">
+        <div class="program__aside">
+          <h2 class="program__title reveal" id="program-title"><span class="nowrap">三天</span><span class="nowrap">課程規劃</span></h2>
+          <p class="program__note reveal">課程依 AI 機器人的控制、訓練、部署三階段循序規劃，內容以營隊公告為準。</p>
+          <div class="days" role="tablist" aria-label="選擇營隊日程" id="programTabs"></div>
+        </div>
+        <div class="program__panels" id="programPanels"></div>
+      </div>
+    </section>
+
+    <!-- ============ 實驗室實拍 ============ -->
+    <section class="reel" aria-label="實拍影片">
+      <ul class="reel__track">
+        <li class="reel__item reveal">
+          <div class="reel__frame"><video data-video="hero" class="js-lazy-video" muted loop playsinline preload="none" aria-label="AI 機器人自己夾取方塊"></video><button class="media-toggle" type="button" aria-label="暫停影片"><span aria-hidden="true"></span></button></div>
+          <p><strong>夾取方塊</strong>AI 大腦即時推論</p>
+        </li>
+        <li class="reel__item reveal">
+          <div class="reel__frame"><video data-video="bimanual" class="js-lazy-video" muted loop playsinline preload="none" aria-label="雙臂遙操作"></video><button class="media-toggle" type="button" aria-label="暫停影片"><span aria-hidden="true"></span></button></div>
+          <p><strong>雙臂遙操作</strong>Leader 帶動 Follower</p>
+        </li>
+        <li class="reel__item reveal">
+          <div class="reel__frame"><video data-video="inference" class="js-lazy-video reel__wide" muted loop playsinline preload="none" aria-label="AI 機器人看著畫面自己決定動作"></video><button class="media-toggle" type="button" aria-label="暫停影片"><span aria-hidden="true"></span></button></div>
+          <p><strong>實機推論</strong>看畫面、自己決定動作</p>
+        </li>
+      </ul>
+    </section>
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__grid">
+        <h2 class="faq__title reveal" id="faq-title">常見問題</h2>
+        <div class="faq__list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ============ Registration ============ -->
+    <section class="register" id="registration" aria-labelledby="reg-title">
+      <div class="register__grid">
+        <div class="register__intro">
+          <h2 class="register__title reveal" id="reg-title"><span class="nowrap">活動資訊</span><span class="nowrap">與報名</span></h2>
+          <div class="register__cta reveal" id="regButtonWrap"></div>
+          <p class="register__note reveal" id="regNote"></p>
+        </div>
+        <dl class="info reveal" id="eventInfo"></dl>
+      </div>
+      <div class="policy reveal" id="policy"></div>
+      <div class="contact reveal">
+        <h3 class="contact__title">聯絡資訊</h3>
+        <dl id="contactList"></dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手機版固定報名列 -->
+  <div class="dock" id="dock" aria-hidden="true">
+    <div class="dock__text"><strong class="js-date">待公告</strong><span>名額 <span class="js-capacity">待公告</span></span></div>
+    <a class="btn btn--primary btn--sm" href="#registration" tabindex="-1" id="dockBtn">報名資訊</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__org">
+        <img class="footer__logo js-logo" src="" alt="" hidden width="44" height="44">
+        <img class="footer__logo js-dept-logo" src="" alt="" hidden width="44" height="44">
+        <p><strong><span class="js-univ">國立臺灣師範大學</span> <span class="js-dept">機電工程學系</span></strong><span class="js-dept-en">Department of Mechatronic Engineering, National Taiwan Normal University</span></p>
+      </div>
+      <nav class="footer__nav" aria-label="頁尾導覽">
+        <a href="#about">營隊介紹</a><a href="#technology">技術與設備</a>
+        <a href="#program">課程規劃</a><a href="#faq">常見問題</a><a href="#registration">活動報名</a>
+      </nav>
+      <div class="footer__meta">
+        <p>主辦：<a class="js-dept-link" href="https://www.me.ntnu.edu.tw/" target="_blank" rel="noopener noreferrer">國立臺灣師範大學 機電工程學系</a></p>
+        <p>執行：Intelligent Automatic Lab</p>
+        <p class="footer__small">SO-ARM 101 為 TheRobotStudio 開源設計；LeRobot 與 SmolVLA 由 Hugging Face 開發並開源發布。本網站與上述單位無隸屬關係。</p>
+        <p class="footer__small">© <span id="year"></span> 國立臺灣師範大學 機電工程學系</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">本網站部分內容（課程表、排行榜、FAQ）需要啟用 JavaScript 才能顯示。</p></noscript>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

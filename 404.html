@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>找不到頁面｜人工智慧機器人實作營 NTNU Embodied AI Robotics Camp</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#111318; --muted:#6b6f78; --accent:#1d4f91; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#fff; color:var(--ink);
+      font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,"Segoe UI",sans-serif; padding:24px; text-align:center; }
+    p.code { font:700 clamp(5rem,18vw,10rem)/1 -apple-system,"Segoe UI",sans-serif; letter-spacing:-.05em; margin:0; color:var(--accent); }
+    h1 { font-size:1.5rem; margin:16px 0 8px; } p { color:var(--muted); }
+    a { display:inline-block; margin-top:24px; padding:12px 24px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">404</p>
+    <h1>找不到這個頁面</h1>
+    <p>連結可能已變更，請回到首頁繼續瀏覽。</p>
+    <!-- GitHub Pages 子路徑下 404 頁可能從任意路徑載入，因此以 JS 推算首頁位置 -->
+    <a id="home" href="./">回到首頁</a>
+  </main>
+  <script>
+    (function () {
+      var parts = location.pathname.split("/").filter(Boolean);
+      // 於 <帳號>.github.io/<repo>/ 時回到 /<repo>/；自訂網域時回到 /
+      var base = location.hostname.endsWith("github.io") && parts.length ? "/" + parts[0] + "/" : "/";
+      document.getElementById("home").href = base;
+    })();
+  </script>
+</body>
+</html>
