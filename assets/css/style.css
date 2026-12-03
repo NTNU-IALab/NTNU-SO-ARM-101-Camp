@@ -851,3 +851,8 @@ body { font-size: var(--t-body); }
 .policy__list > li { font-size: clamp(18px, 1.5vw, 23px); padding-left: 2.4em; }
 .policy__sub { gap: 8px; margin-top: 12px; }
 .policy__basis { font-size: clamp(15px, 1.1vw, 18px); margin-top: 26px; }
+
+/* 手機：橫向卡片列保留左右留白（避免 scroll-snap 把第一張卡貼齊螢幕邊緣） */
+.why__track, .reel__track, .days__tabs { scroll-padding-inline: var(--pad); }
+/* 首頁影片說明文字不壓到暫停鍵 */
+.hero__media figcaption { right: 62px; max-width: max-content; line-height: 1.45; }
