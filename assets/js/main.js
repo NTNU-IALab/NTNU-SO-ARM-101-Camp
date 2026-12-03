@@ -566,7 +566,7 @@
     setupVideo($("#heroVideo"), v.hero || v.bimanual, { eager: true, hide: $(".hero__media") });
     if (v.heroCaption && $(".hero__media figcaption")) { $(".hero__media figcaption").textContent = v.heroCaption; $("#heroVideo").setAttribute("aria-label", v.heroCaption); }
     setupVideo($("#buildVideo"), v.bimanual, { manual: true });
-    setupVideo($("#recordVideo"), v.recording, { manual: true, rate: 2 }); // 原片 42 秒，以 2 倍速播放
+    setupVideo($("#recordVideo"), v.recording, { manual: true, rate: 2.8 }); // 原片 42 秒，以 2.8 倍速播放（約 15 秒）
     setupVideo($("#inferenceVideo"), v.inference, { hide: $("#stage") });
     if (v.inferenceCaption) $("#stageNote").textContent = v.inferenceCaption;
     // 其他重複使用的影片（data-video 對應 config.videos 的鍵名）
