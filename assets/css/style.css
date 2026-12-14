@@ -865,3 +865,7 @@ body { font-size: var(--t-body); }
   .stage__caption > span { padding-right: 0; margin-top: 10px; }
   .stage__media .media-toggle { top: calc((100vw - 2 * var(--pad)) * .75 - 56px); bottom: auto; }
 }
+
+/* SEO：營隊名稱改為 <h1>、主標語改為 <p>，維持原本的換行方式 */
+.hero__kicker { text-wrap: wrap; }
+.hero__title { text-wrap: balance; }
