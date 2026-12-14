@@ -7,6 +7,7 @@
   <meta name="description" content="我的第一台 AI 機器人。國立臺灣師範大學機電工程學系主辦之高中職學生 AI 機器人營隊：親手示範動作、訓練 AI 機器人的大腦，最後讓它自己完成任務。">
   <meta name="keywords" content="人工智慧機器人實作營, NTNU Embodied AI Robotics Camp, Embodied AI, AI 機器人營隊, 高中生營隊, 高中職營隊, 臺師大, 機電工程學系, SO-ARM 101, SmolVLA, LeRobot, AI Robot Challenge">
   <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://ntnu-ialab.github.io/NTNU-SO-ARM-101-Camp/">
 
   <!-- Open Graph：網址固定為 GitHub Pages 正式網址；若改用自訂網域請一併更新 -->
   <meta property="og:type" content="website">
@@ -34,17 +35,120 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 
+  <!-- 結構化資料：活動日期、地點、費用、報名連結與常見問題若在 assets/js/config.js 有更動，請同步修改此處 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "EducationEvent",
     "name": "臺師大人工智慧機器人實作營",
+    "alternateName": "NTNU Embodied AI Robotics Camp",
     "description": "高中職學生三天人工智慧機器人實作營：AI 機器人遙操作、AI 機器人大腦（SmolVLA）訓練與實機部署。",
-    "startDate": "2027-01-25",
-    "endDate": "2027-01-27",
+    "url": "https://ntnu-ialab.github.io/NTNU-SO-ARM-101-Camp/",
+    "image": [
+      "https://ntnu-ialab.github.io/NTNU-SO-ARM-101-Camp/assets/img/og-image.png"
+    ],
+    "startDate": "2027-01-25T09:00:00+08:00",
+    "endDate": "2027-01-27T17:00:00+08:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "zh-Hant-TW",
     "educationalLevel": "High School",
     "typicalAgeRange": "15-18",
-    "organizer": { "@type": "CollegeOrUniversity", "name": "國立臺灣師範大學 機電工程學系", "url": "https://www.me.ntnu.edu.tw/" }
+    "maximumAttendeeCapacity": 14,
+    "location": {
+      "@type": "Place",
+      "name": "國立臺灣師範大學 機電工程學系 1.5F 機電整合實驗室",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "臺北市",
+        "addressCountry": "TW"
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "6000",
+      "priceCurrency": "TWD",
+      "url": "https://forms.gle/GVWtn6BX3H71VfqRA",
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-12-14T00:00:00+08:00"
+    },
+    "organizer": {
+      "@type": "CollegeOrUniversity",
+      "name": "國立臺灣師範大學 機電工程學系",
+      "url": "https://www.me.ntnu.edu.tw/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "沒有程式設計經驗可以參加嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。課程自 AI 機器人操作開始，程式相關步驟均由講師與助教引導，無須具備程式設計基礎。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "需要具備人工智慧相關知識嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不需要。課程以高中職學生可理解之方式介紹相關概念，並以實作為主。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "營隊需要自行攜帶電腦嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "需要。請自行攜帶筆記型電腦，詳細規格將於錄取通知中說明。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "是否需要自行購買機器人設備？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不需要自行購買。營隊期間使用的 SO-ARM 101 設備由主辦單位準備，詳細借用規定待公告。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "競賽是個人還是團隊進行？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "採團隊形式，各組共同完成 AI 機器人操作、資料收集、AI 大腦訓練與競賽。分組方式待公告。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "三天內會完成哪些作品？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "各組將完成示範資料集一份及專屬的 AI 機器人大腦（SmolVLA 模型）一個，並以該模型參與 AI Robot Challenge。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "是否提供參與證明？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "提供。完成營隊課程並參與競賽之學員，將獲頒參賽證明。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "如何進行報名？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "報名採 Google 表單線上報名，開放時間與連結將公告於本網站「活動報名」專區。"
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -97,8 +201,8 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero__grid">
         <div class="hero__copy">
-          <p class="hero__kicker" data-anim><strong>人工智慧機器人實作營</strong><span>2027 寒假</span><span class="hero__kicker-en" lang="en">Embodied AI Robotics Camp</span></p>
-          <h1 class="hero__title" id="hero-title" data-split>我的第一台<br>AI 機器人</h1>
+          <h1 class="hero__kicker" data-anim><strong>人工智慧機器人實作營</strong><span>2027 寒假</span><span class="hero__kicker-en" lang="en">Embodied AI Robotics Camp</span></h1>
+          <p class="hero__title" id="hero-title" data-split>我的第一台<br>AI 機器人</p>
           <p class="hero__lead" data-anim>從 <strong>ChatGPT</strong> 到 <strong>NVIDIA 的 AI 機器人</strong>，人工智慧的應用已不再侷限於文字與影像，<strong>機器人也能透過 AI 學習新的技能</strong>。</p>
           <p class="hero__lead" data-anim>本次營隊採用國際開源 AI 平台 <strong>Hugging Face</strong> 推出的機器人模型 <strong>SmolVLA</strong>，透過<strong>三天實作課程</strong>，帶領學員<strong>親自操作機器手臂、蒐集資料、訓練 AI 模型</strong>，讓機器人從人類的操作示範中學習，進而<strong>自主完成指定任務</strong>。</p>          <div class="hero__actions" data-anim>
             <a class="btn btn--primary" href="#registration"><span>立即報名</span><i aria-hidden="true">→</i></a>
