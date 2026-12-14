@@ -28,9 +28,9 @@ window.CAMP_CONFIG = {
     departmentUrl: "https://www.me.ntnu.edu.tw/",
     /* 校徽 / 系徽：請放入學校提供的「官方」檔案（建議 SVG 或透明背景 PNG），例如
      * "assets/img/brand/ntnu-logo.svg"。留空時只顯示文字標準字。請勿自行描繪或修改校徽。 */
-    // 取自臺師大官網 logo-ntnu.png 之校徽部分；如取得官方向量檔（SVG/AI），請替換以獲得更清晰的顯示
+    // 國立臺灣師範大學校徽；如有官方向量檔（SVG），可替換以獲得更清晰的顯示
     logo: "assets/img/brand/ntnu-emblem.png",
-    // 機電工程學系系徽（取自系上舊海報）；留空則不顯示
+    // 機電工程學系系徽；留空則不顯示
     deptLogo: "assets/img/brand/me-dept-logo-web.png",
     logoAlt: "國立臺灣師範大學校徽",
   },
