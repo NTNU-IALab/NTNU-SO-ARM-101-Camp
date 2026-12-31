@@ -66,7 +66,7 @@ window.CAMP_CONFIG = {
     { label: "招生對象", en: "Eligibility", value: "高中職學生，15–18 歲（無須具備人工智慧或程式設計基礎）" },
     { label: "招生名額", en: "Capacity", value: "14 人" },
     { label: "活動費用", en: "Fee", value: "新臺幣 6,000 元" },
-    { label: "報名期間", en: "Registration", value: "115 年 12 月 14 日（一）至 12 月 31 日（四）" },
+    { label: "報名期間", en: "Registration", value: "115 年 12 月 14 日（一）至 116 年 1 月 15 日（五）" },
     { label: "主辦單位", en: "Organizer", value: "國立臺灣師範大學 機電工程學系" },
     { label: "執行單位", en: "Host Lab", value: "Intelligent Automatic Lab" },
   ],
